@@ -734,7 +734,8 @@ export default class ArenaBuilder {
   cleanup() {
     const scene = this.scene;
     [scene.solidBodies, scene.platformBodies].forEach((group) => {
-      if (!group) return;
+      // Scene shutdown may already have destroyed these physics groups.
+      if (!group?.children) return;
       group.getChildren().forEach((child) => {
         if (child && child.active) child.destroy();
       });

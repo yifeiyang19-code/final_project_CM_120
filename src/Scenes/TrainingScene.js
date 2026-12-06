@@ -8,7 +8,7 @@ const TRAINING_SKILLS = [
   { key: "holyClearance", label: "Holy Clearance", phase: 2, interval: 7600, note: "small-hitbox dodge drill" },
   { key: "menacingAdvance", label: "Menacing Advance", phase: 2, interval: 7600, note: "charge reaction" },
   { key: "rayOfOblivion", label: "Ray of Oblivion", phase: 3, interval: 8200, note: "beam line-of-sight" },
-  { key: "phase4Sweep", label: "Phase 4 Final Sweep Ray", phase: 4, interval: 19000, note: "slow left-to-right, slow top-to-bottom, and slower opening 360 sweep" },
+  { key: "phase4Sweep", label: "Phase 4 Final Sweep Ray", phase: 4, interval: 19000, note: "slow walls / opening radial" },
   { key: "purgeProtocol", label: "Purge Protocol", phase: 3, interval: 13200, note: "drone barrage movement" }
 ];
 
@@ -258,7 +258,7 @@ export default class TrainingScene extends BossScene {
       stroke: "#001018",
       strokeThickness: 5
     }).setOrigin(0.5);
-    const note = this.add.text(x, y + 17, `Phase ${skill.phase} · ${skill.note}`, {
+    const note = this.add.text(x, y + 17, `Phase ${skill.phase} � ${skill.note}`, {
       fontFamily: "monospace",
       fontSize: "14px",
       color: "#ffe6b8",
@@ -381,9 +381,9 @@ export default class TrainingScene extends BossScene {
     this.trainingStatusText.setText([
       skill ? `Current drill: ${skill.label}` : "Current drill: none selected",
       skill ? `Focus: ${skill.note}` : "Choose a skill from the selector.",
-      `Casts: ${this.trainingCastCount || 0} · Hits taken: ${this.trainingHitCount || 0}`,
+      `Casts: ${this.trainingCastCount || 0} � Hits taken: ${this.trainingHitCount || 0}`,
       "Gravity locks dash/blink/jump but still allows white tree.",
-      "ESC pause · H hint · R reset drill"
+      "ESC pause � H hint � R reset drill"
     ].join("\n"));
   }
 
