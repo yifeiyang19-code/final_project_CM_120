@@ -1940,7 +1940,7 @@ export default class BossScene extends Phaser.Scene {
         "W/S: climb ladders",
         "Q: blink to cursor",
         "Mouse swipe up/down: Blessing Tree",
-        "ENTER/F: retry � H: combat hint",
+        "ENTER/F: retry | H: combat hint",
         "",
         "RULE",
         "You do not attack.",
@@ -2266,7 +2266,7 @@ export default class BossScene extends Phaser.Scene {
     const integrity = Math.max(0, Math.ceil((this.bossIntegrity / this.bossMaxIntegrity) * 100));
     if (this.ui?.gameOverText) {
       this.ui.gameOverText.setText(`TRIAL FAILED
-Survived: ${survived}s � Guardian integrity: ${integrity}%
+Survived: ${survived}s | Guardian integrity: ${integrity}%
 Trees blocked: ${this.treeBlocksThisRun || 0}
 Press ENTER or F to retry from Phase I`);
     }
